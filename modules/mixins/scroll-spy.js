@@ -19,6 +19,7 @@ const scrollSpy = {
       addPassiveEventListener(scrollSpyContainer, 'scroll', eventHandler);
       return () => {
         removePassiveEventListener(scrollSpyContainer, 'scroll', eventHandler);
+        eventHandler.cancel();
         scrollSpy.scrollSpyContainers.splice(scrollSpy.scrollSpyContainers.indexOf(scrollSpyContainer), 1);
       };
     }
