@@ -248,6 +248,31 @@ export default Section;
 
 ```
 
+### Scroll inside a container using a DOM node
+
+Use `container` when you already have a reference to the scrollable DOM element, for example when rendering several independent panels. Choose either `container` or `containerId`. In React, a callback ref lets you wait until the node exists before rendering links that use it.
+
+```jsx
+import React, {useState} from 'react';
+import {Link, Element} from 'react-scroll';
+
+function ScrollPanel({name}) {
+  const [container, setContainer] = useState(null);
+
+  return (
+    <div>
+      {container && <Link to={name} container={container}>Go to {name}</Link>}
+      <div ref={setContainer} style={{height: 120, overflowY: 'auto', position: 'relative'}}>
+        <div style={{height: 240}}>Scroll down</div>
+        <Element name={name} style={{height: 120}}>{name}</Element>
+      </div>
+    </div>
+  );
+}
+```
+
+Give each scroll target a unique name when rendering multiple panels. The same `container` option works with `scroller.scrollTo(name, {container})` and `animateScroll.scrollTo(position, {container})`.
+
 ### Props/Options
 
 <table>
@@ -283,6 +308,15 @@ containerId
 </td>
 <td>
  Container to listen for scroll events and to perform scrolling in
+</td>
+</tr>
+
+<tr>
+<td>
+container
+</td>
+<td>
+ DOM element to scroll inside, supplied instead of containerId
 </td>
 </tr>
 
